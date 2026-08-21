@@ -1,188 +1,108 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <title>15 años de Sofía Vázquez</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body {
-      margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: #0b0b1a;
-      color: #fff;
-    }
+<meta charset="UTF-8">
+<title>15 años de Sofía Vázquez</title>
 
-    .hero {
-      text-align: center;
-      padding: 30px 15px 10px;
-      background: linear-gradient(135deg, #ff7eb3, #6a5af9);
-    }
+<!-- Fondo y estilos -->
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    background: linear-gradient(to bottom, #ff7eb3, #8e44ad, #1e3c72);
+}
 
-    .hero h1 {
-      margin: 0;
-      font-size: 2.2rem;
-    }
+h1 {
+    margin-top: 40px;
+    font-size: 50px;
+}
 
-    .hero h2 {
-      margin: 8px 0 0;
-      font-weight: 400;
-      font-size: 1.2rem;
-    }
+h2 {
+    font-size: 35px;
+    margin-top: -10px;
+}
 
-    .hero p {
-      margin: 6px 0;
-      font-size: 0.95rem;
-    }
+h3 {
+    font-size: 28px;
+    margin-top: 5px;
+}
 
-    .section {
-      padding: 20px 15px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
+/* Botones */
+.boton {
+    display: inline-block;
+    margin: 20px;
+    padding: 15px 25px;
+    background: #ffffffaa;
+    color: #000;
+    font-size: 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
 
-    .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
+.boton:hover {
+    background: #fff;
+    transform: scale(1.1);
+}
 
-    .count-box {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 10px 14px;
-      min-width: 70px;
-      text-align: center;
-    }
+/* Cuenta regresiva */
+#countdown {
+    font-size: 35px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+</style>
 
-    .count-box span {
-      display: block;
-    }
+<!-- Música automática -->
+<audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
 
-    .count-number {
-      font-size: 1.4rem;
-      font-weight: 600;
-    }
-
-    .count-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.8;
-    }
-
-    /* Carrusel */
-    .carousel {
-      position: relative;
-      max-width: 500px;
-      margin: 0 auto;
-      overflow: hidden;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    }
-
-    .carousel img {
-      width: 100%;
-      display: none;
-      object-fit: cover;
-      height: 320px;
-    }
-
-    .carousel img.active {
-      display: block;
-    }
-
-    .carousel-controls {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
-      max-width: 500px;
-      margin-inline: auto;
-    }
-
-    .btn-small {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .btn-small:hover {
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    /* Botones principales */
-    .btn {
-      display: inline-block;
-      margin: 8px 6px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #fff;
-      background: linear-gradient(135deg, #ff7eb3, #6a5af9);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-      text-decoration: none;
-    }
-
-    .btn.secondary {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: none;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .center {
-      text-align: center;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 15px;
-      margin-top: 10px;
-    }
-
-    .card h3 {
-      margin-top: 0;
-      font-size: 1.1rem;
-    }
-
-    .note {
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-
-    audio {
-      width: 100%;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 1.8rem;
-      }
-      .hero h2 {
-        font-size: 1rem;
-      }
-      .carousel img {
-        height: 260px;
-      }
-    }
-  </style>
 </head>
 <body>
-  <!-- Encabezado -->
-  <header class="hero">
-    <h1>Mis 15 años</h1>
-    <h2>Sofía Vázquez</h2>
-    <p>Sábado 20
+
+<h1>Mis 15 años</h1>
+<h2>Sofía Vázquez</h2>
+<h3>Sábado 20</h3>
+
+<!-- Cuenta regresiva -->
+<div id="countdown"></div>
+
+<script>
+// FECHA DEL EVENTO (AJÚSTALA)
+const eventDate = new Date("2026-09-20T20:00:00").getTime();
+
+setInterval(function() {
+    const now = new Date().getTime();
+    const diff = eventDate - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "¡Es hoy!";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        days + " días " + hours + "h " + minutes + "m " + seconds + "s";
+}, 1000);
+</script>
+
+<!-- Botón para subir fotos -->
+<a class="boton" href="TU_LINK_DE_DRIVE_AQUI" target="_blank">
+    Subir fotos
+</a>
+
+<!-- Botón de geolocalización -->
+<a class="boton" href="https://www.google.com/maps?q=37.3891,-5.9845" target="_blank">
+    Cómo llegar
+</a>
+
+</body>
+</html>
