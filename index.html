@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>15 años de Sofía Vázquez</title>
 
-<!-- Fondo y estilos -->
+<!-- Estilos generales -->
 <style>
 body {
     margin: 0;
@@ -14,16 +14,15 @@ body {
     background: linear-gradient(to bottom, #ff7eb3, #8e44ad, #1e3c72);
 }
 
+/* Títulos */
 h1 {
     margin-top: 40px;
     font-size: 50px;
 }
-
 h2 {
     font-size: 35px;
     margin-top: -10px;
 }
-
 h3 {
     font-size: 28px;
     margin-top: 5px;
@@ -42,7 +41,6 @@ h3 {
     font-weight: bold;
     transition: 0.3s;
 }
-
 .boton:hover {
     background: #fff;
     transform: scale(1.1);
@@ -53,6 +51,33 @@ h3 {
     font-size: 35px;
     margin-top: 30px;
     font-weight: bold;
+}
+
+/* Carrusel */
+.carrusel {
+    width: 90%;
+    max-width: 500px;
+    margin: 40px auto;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.carrusel img {
+    width: 100%;
+    display: none;
+    border-radius: 15px;
+}
+.carrusel img.activa {
+    display: block;
+}
+
+/* Mapa */
+#mapa {
+    width: 90%;
+    max-width: 600px;
+    height: 350px;
+    margin: 40px auto;
+    border-radius: 15px;
+    border: 3px solid #ffffffaa;
 }
 </style>
 
@@ -72,7 +97,7 @@ h3 {
 <div id="countdown"></div>
 
 <script>
-// FECHA DEL EVENTO (AJÚSTALA)
+// FECHA DEL EVENTO
 const eventDate = new Date("2026-09-20T20:00:00").getTime();
 
 setInterval(function() {
@@ -100,9 +125,35 @@ setInterval(function() {
 </a>
 
 <!-- Botón de geolocalización -->
-<a class="boton" href="https://www.google.com/maps?q=COORDENADAS_AQUI" target="_blank">
+<a class="boton" href="https://www.google.com/maps/search/?api=1&query=Presidente+Peron+4175+Presidente+Derqui+Pilar+Buenos+Aires" target="_blank">
     Cómo llegar
 </a>
+
+<!-- Carrusel de fotos -->
+<div class="carrusel">
+    <img src="foto1.jpg" class="activa">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+</div>
+
+<script>
+// Carrusel automático
+let fotos = document.querySelectorAll('.carrusel img');
+let indice = 0;
+
+setInterval(() => {
+    fotos[indice].classList.remove('activa');
+    indice = (indice + 1) % fotos.length;
+    fotos[indice].classList.add('activa');
+}, 3000);
+</script>
+
+<!-- Mapa incrustado -->
+<iframe
+    id="mapa"
+    src="https://www.openstreetmap.org/export/embed.html?bbox=-58.861%2C-34.450%2C-58.859%2C-34.448&layer=mapnik&marker=-34.449%2C-58.860"
+    style="border: 1px solid black">
+</iframe>
 
 </body>
 </html>
