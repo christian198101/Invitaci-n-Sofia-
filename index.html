@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>15 años de Sofía Vázquez</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0b0b1a;
+      color: #fff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 30px 15px 10px;
+      background: linear-gradient(135deg, #ff7eb3, #6a5af9);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    .hero h2 {
+      margin: 8px 0 0;
+      font-weight: 400;
+      font-size: 1.2rem;
+    }
+
+    .hero p {
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+
+    .section {
+      padding: 20px 15px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .count-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 14px;
+      min-width: 70px;
+      text-align: center;
+    }
+
+    .count-box span {
+      display: block;
+    }
+
+    .count-number {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .count-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+    }
+
+    /* Carrusel */
+    .carousel {
+      position: relative;
+      max-width: 500px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel img {
+      width: 100%;
+      display: none;
+      object-fit: cover;
+      height: 320px;
+    }
+
+    .carousel img.active {
+      display: block;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      max-width: 500px;
+      margin-inline: auto;
+    }
+
+    .btn-small {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Botones principales */
+    .btn {
+      display: inline-block;
+      margin: 8px 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7eb3, #6a5af9);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      text-decoration: none;
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 15px;
+      margin-top: 10px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .hero h2 {
+        font-size: 1rem;
+      }
+      .carousel img {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="hero">
+    <h1>Mis 15 años</h1>
+    <h2>Sofía Vázquez</h2>
+    <p>Sábado 20
