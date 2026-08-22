@@ -4,20 +4,31 @@
 <meta charset="UTF-8">
 <title>15 años de Sofía Vázquez</title>
 
-<!-- Estilos generales -->
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    color: white;
-    background-size: cover;
-    background-position: center 30%; /* Foto más baja */
-    background-repeat: no-repeat;
-    transition: background-image 1.5s ease-in-out;
+/* CARRUSEL DE FONDO PANTALLA COMPLETA */
+.carrusel-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+.carrusel-fondo img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+.carrusel-fondo img.activa {
+    opacity: 1;
 }
 
-/* Fondo degradado encima de las fotos */
+/* DEGRADADO */
 .overlay {
     position: fixed;
     top: 0;
@@ -25,29 +36,29 @@ body {
     width: 100%;
     height: 100%;
     background: linear-gradient(to bottom, #00000055, #000000aa);
-    z-index: -1;
+    z-index: 1;
 }
 
-/* Títulos */
-h1 {
-    margin-top: 40px;
-    font-size: 50px;
-}
-h2 {
-    font-size: 35px;
-    margin-top: -10px;
-}
-h3 {
-    font-size: 28px;
-    margin-top: 5px;
+/* CONTENIDO */
+.contenido {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
 }
 
-/* Botones */
+/* TÍTULOS */
+h1 { margin-top: 40px; font-size: 50px; }
+h2 { font-size: 35px; margin-top: -10px; }
+h3 { font-size: 28px; margin-top: 5px; }
+
+/* BOTONES */
 .boton {
     display: inline-block;
-    margin: 150px auto; /* Botones más abajo */
+    margin: 40px auto;
     padding: 15px 25px;
-    background: #ffffff33; /* Más transparente */
+    background: #ffffff33;
     color: #000;
     font-size: 22px;
     border-radius: 10px;
@@ -60,15 +71,49 @@ h3 {
     transform: scale(1.1);
 }
 
-/* Cuenta regresiva */
+/* CUENTA REGRESIVA */
 #countdown {
     font-size: 35px;
     margin-top: 30px;
     font-weight: bold;
 }
+
+/* GALERÍA BOOK */
+#galeria {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 999;
+    padding-top: 40px;
+    overflow-y: auto;
+}
+#galeria img {
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+    display: block;
+    border-radius: 15px;
+}
+#cerrar {
+    background: #ffffff33;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+#cerrar:hover {
+    background: #ffffff55;
+}
 </style>
 
-<!-- Música automática -->
+<!-- MÚSICA -->
 <audio autoplay loop>
     <source src="musica.mp3" type="audio/mpeg">
 </audio>
@@ -76,20 +121,57 @@ h3 {
 </head>
 <body>
 
+<!-- CARRUSEL DE FONDO -->
+<div class="carrusel-fondo">
+    <img src="c1.jpg" class="activa">
+    <img src="c2.jpg">
+    <img src="c3.jpg">
+</div>
+
 <div class="overlay"></div>
 
-<h1>Mis 15 años</h1>
-<h2>Sofía Vázquez</h2>
-<h3>Sábado 20</h3>
+<!-- CONTENIDO -->
+<div class="contenido">
+    <h1>Mis 15 años</h1>
+    <h2>Sofía Vázquez</h2>
+    <h3>Sábado 20</h3>
 
-<!-- Cuenta regresiva -->
-<div id="countdown"></div>
+    <div id="countdown"></div>
+
+    <!-- BOTÓN BOOK -->
+    <a class="boton" onclick="abrirGaleria()">BOOK</a>
+
+    <!-- BOTÓN SUBIR FOTOS -->
+    <a class="boton" href="https://drive.google.com/drive/folders/10T6I02Yo7zuzWcHrg5myayvrf6iUEK4E?usp=drive_link" target="_blank">
+        Subir fotos
+    </a>
+
+    <!-- BOTÓN MAPA -->
+    <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Presidente+Peron+4175+Presidente+Derqui+Pilar+Buenos+Aires" target="_blank">
+        Cómo llegar
+    </a>
+
+    <!-- BOTÓN WHATSAPP -->
+    <a class="boton" href="https://wa.me/54934661548180?text=Hola%20Christian,%20confirmo%20mi%20asistencia%20a%20los%2015%20años%20de%20Sof%C3%ADa." target="_blank">
+        Confirmar asistencia
+    </a>
+</div>
+
+<!-- GALERÍA BOOK -->
+<div id="galeria">
+    <a id="cerrar" onclick="cerrarGaleria()">Cerrar</a>
+
+    <img src="g1.jpg">
+    <img src="g2.jpg">
+    <img src="g3.jpg">
+    <img src="g4.jpg">
+</div>
 
 <script>
-// FECHA DEL EVENTO
+/* CUENTA REGRESIVA */
 const eventDate = new Date("2027-03-20T23:00:00").getTime();
 
-setInterval(function() {
+setInterval(() => {
     const now = new Date().getTime();
     const diff = eventDate - now;
 
@@ -106,49 +188,29 @@ setInterval(function() {
     document.getElementById("countdown").innerHTML =
         days + " días " + hours + "h " + minutes + "m " + seconds + "s";
 }, 1000);
-</script>
 
-<!-- Botón para subir fotos -->
-<a class="boton" href="https://drive.google.com/drive/folders/10T6I02Yo7zuzWcHrg5myayvrf6iUEK4E?usp=drive_link" target="_blank">
-    Subir fotos
-</a>
-
-<!-- Botón de geolocalización -->
-<a class="boton" href="https://www.google.com/maps/search/?api=1&query=Presidente+Peron+4175+Presidente+Derqui+Pilar+Buenos+Aires" target="_blank">
-    Cómo llegar
-</a>
-
-<script>
-// FOTOS DE FONDO
-const fotos = [
-    "foto1.jpg",
-    "foto2.jpg",
-    "foto3.jpg"
-];
-
-// Precargar imágenes para evitar pantalla gris en móviles
-let precargadas = [];
-fotos.forEach(src => {
-    let img = new Image();
-    img.src = src;
-    precargadas.push(img);
-});
-
+/* CARRUSEL */
+let fotos = document.querySelectorAll('.carrusel-fondo img');
 let indice = 0;
 
-function cambiarFondo() {
-    document.body.style.backgroundImage = `url('${precargadas[indice].src}')`;
-    indice = (indice + 1) % precargadas.length;
+setInterval(() => {
+    fotos[indice].classList.remove('activa');
+    indice = (indice + 1) % fotos.length;
+    fotos[indice].classList.add('activa');
+}, 4000);
+
+/* GALERÍA BOOK */
+function abrirGaleria() {
+    document.getElementById("galeria").style.display = "block";
 }
-
-// Primera imagen
-cambiarFondo();
-
-// Cambiar cada 4 segundos
-setInterval(cambiarFondo, 4000);
+function cerrarGaleria() {
+    document.getElementById("galeria").style.display = "none";
+}
 </script>
 
 </body>
 </html>
+
+
 
 
