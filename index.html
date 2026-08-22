@@ -88,16 +88,12 @@ h3 { font-size: 28px; margin-top: 5px; }
     height: 100%;
     background: rgba(0,0,0,0.85);
     z-index: 999;
-    padding-top: 40px;
+    padding: 40px 20px;
     overflow-y: auto;
+    text-align: center;
 }
-#galeria img {
-    width: 90%;
-    max-width: 500px;
-    margin: 20px auto;
-    display: block;
-    border-radius: 15px;
-}
+
+/* Botón cerrar */
 #cerrar {
     background: #ffffff33;
     color: black;
@@ -110,6 +106,22 @@ h3 { font-size: 28px; margin-top: 5px; }
 }
 #cerrar:hover {
     background: #ffffff55;
+}
+
+/* NUEVA GALERÍA EN GRID */
+#galeria-contenido {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+#galeria-contenido img {
+    width: 100%;
+    border-radius: 15px;
+    object-fit: cover;
 }
 </style>
 
@@ -161,10 +173,19 @@ h3 { font-size: 28px; margin-top: 5px; }
 <div id="galeria">
     <a id="cerrar" onclick="cerrarGaleria()">Cerrar</a>
 
-    <img src="g1.jpg">
-    <img src="g2.jpg">
-    <img src="g3.jpg">
-    <img src="g4.jpg">
+    <div id="galeria-contenido">
+        <img src="g1.jpg">
+        <img src="g2.jpg">
+        <img src="g3.jpg">
+        <img src="g4.jpg">
+        <!-- AGREGA TODAS LAS FOTOS QUE QUIERAS -->
+        <img src="g5.jpg">
+        <img src="g6.jpg">
+        <img src="g7.jpg">
+        <img src="g8.jpg">
+        <img src="g9.jpg">
+        <img src="g10.jpg">
+    </div>
 </div>
 
 <script>
@@ -210,7 +231,5 @@ function cerrarGaleria() {
 
 </body>
 </html>
-
-
 
 
