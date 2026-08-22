@@ -12,7 +12,7 @@ body {
     text-align: center;
     color: white;
     background-size: cover;
-    background-position: center 30%;
+    background-position: center 30%; /* Foto más baja */
     background-repeat: no-repeat;
     transition: background-image 1.5s ease-in-out;
 }
@@ -45,9 +45,9 @@ h3 {
 /* Botones */
 .boton {
     display: inline-block;
-    margin: 150px;
+    margin: 150px auto; /* Botones más abajo */
     padding: 15px 25px;
-    background: #ffffff33;
+    background: #ffffff33; /* Más transparente */
     color: #000;
     font-size: 22px;
     border-radius: 10px;
@@ -56,7 +56,7 @@ h3 {
     transition: 0.3s;
 }
 .boton:hover {
-    background: #fff;
+    background: #ffffff55;
     transform: scale(1.1);
 }
 
@@ -87,7 +87,7 @@ h3 {
 
 <script>
 // FECHA DEL EVENTO
-const eventDate = new Date("2027-03-20T20:00:00").getTime();
+const eventDate = new Date("2027-03-20T23:00:00").getTime();
 
 setInterval(function() {
     const now = new Date().getTime();
@@ -119,24 +119,36 @@ setInterval(function() {
 </a>
 
 <script>
-// FOTOS DE FONDO (cámbialas por tus imágenes reales)
+// FOTOS DE FONDO
 const fotos = [
     "foto1.jpg",
     "foto2.jpg",
     "foto3.jpg"
 ];
 
+// Precargar imágenes para evitar pantalla gris en móviles
+let precargadas = [];
+fotos.forEach(src => {
+    let img = new Image();
+    img.src = src;
+    precargadas.push(img);
+});
+
 let indice = 0;
 
 function cambiarFondo() {
-    document.body.style.backgroundImage = `url('${fotos[indice]}')`;
-    indice = (indice + 1) % fotos.length;
+    document.body.style.backgroundImage = `url('${precargadas[indice].src}')`;
+    indice = (indice + 1) % precargadas.length;
 }
 
+// Primera imagen
 cambiarFondo();
+
+// Cambiar cada 4 segundos
 setInterval(cambiarFondo, 4000);
 </script>
 
 </body>
 </html>
+
 
