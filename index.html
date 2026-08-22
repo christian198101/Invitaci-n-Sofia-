@@ -56,6 +56,7 @@ h3 { font-size: 28px; margin-top: 5px; }
 /* BOTONES */
 .boton {
     display: inline-block;
+    margin: 40px auto;
     padding: 15px 25px;
     background: #ffffff33;
     color: #000;
@@ -64,7 +65,6 @@ h3 { font-size: 28px; margin-top: 5px; }
     text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
-    text-align: center;
 }
 .boton:hover {
     background: #ffffff55;
@@ -78,23 +78,6 @@ h3 { font-size: 28px; margin-top: 5px; }
     font-weight: bold;
 }
 
-/* BOTONES EN DOS COLUMNAS — MÁS SEPARADOS */
-.botones-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 80px;     /* separación horizontal entre columnas */
-    row-gap: 40px;        /* separación vertical entre filas */
-    width: 90%;
-    max-width: 800px;
-    margin: 50px auto;    /* más espacio arriba y abajo */
-}
-
-.columna {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;            /* separación entre botones dentro de cada columna */
-}
-
 /* GALERÍA BOOK */
 #galeria {
     display: none;
@@ -105,12 +88,16 @@ h3 { font-size: 28px; margin-top: 5px; }
     height: 100%;
     background: rgba(0,0,0,0.85);
     z-index: 999;
-    padding: 40px 20px;
+    padding-top: 40px;
     overflow-y: auto;
-    text-align: center;
 }
-
-/* Botón cerrar */
+#galeria img {
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+    display: block;
+    border-radius: 15px;
+}
 #cerrar {
     background: #ffffff33;
     color: black;
@@ -124,26 +111,11 @@ h3 { font-size: 28px; margin-top: 5px; }
 #cerrar:hover {
     background: #ffffff55;
 }
-
-/* NUEVA GALERÍA EN GRID */
-#galeria-contenido {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 20px;
-    width: 100%;
-    max-width: 1200px;
-    margin: auto;
-}
-#galeria-contenido img {
-    width: 100%;
-    border-radius: 15px;
-    object-fit: cover;
-}
 </style>
 
-<!-- MÚSICA AUTOPLAY -->
-<audio id="musica" autoplay loop muted>
-    <source src="sofia.mp3" type="audio/mpeg">
+<!-- MÚSICA -->
+<audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
 </audio>
 
 </head>
@@ -166,59 +138,36 @@ h3 { font-size: 28px; margin-top: 5px; }
 
     <div id="countdown"></div>
 
-    <!-- BOTONES EN DOS COLUMNAS -->
-    <div class="botones-grid">
+    <!-- BOTÓN BOOK -->
+    <a class="boton" onclick="abrirGaleria()">BOOK</a>
 
-        <!-- IZQUIERDA -->
-        <div class="columna">
-            <a class="boton" onclick="abrirGaleria()">BOOK</a>
+    <!-- BOTÓN SUBIR FOTOS -->
+    <a class="boton" href="https://drive.google.com/drive/folders/10T6I02Yo7zuzWcHrg5myayvrf6iUEK4E?usp=drive_link" target="_blank">
+        Subir fotos
+    </a>
 
-            <a class="boton" href="https://wa.me/54934661548180?text=Hola%20Christian,%20confirmo%20mi%20asistencia%20a%20los%2015%20años%20de%20Sof%C3%ADa." target="_blank">
-                Confirmar asistencia
-            </a>
-        </div>
+    <!-- BOTÓN MAPA -->
+    <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Presidente+Peron+4175+Presidente+Derqui+Pilar+Buenos+Aires" target="_blank">
+        Cómo llegar
+    </a>
 
-        <!-- DERECHA -->
-        <div class="columna">
-            <a class="boton" href="https://drive.google.com/drive/folders/10T6I02Yo7zuzWcHrg5myayvrf6iUEK4E?usp=drive_link" target="_blank">
-                Subir fotos
-            </a>
-
-            <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Presidente+Peron+4175+Presidente+Derqui+Pilar+Buenos+Aires" target="_blank">
-                Cómo llegar
-            </a>
-        </div>
-
-    </div>
+    <!-- BOTÓN WHATSAPP -->
+    <a class="boton" href="https://wa.me/54934661548180?text=Hola%20Christian,%20confirmo%20mi%20asistencia%20a%20los%2015%20años%20de%20Sof%C3%ADa." target="_blank">
+        Confirmar asistencia
+    </a>
 </div>
 
 <!-- GALERÍA BOOK -->
 <div id="galeria">
     <a id="cerrar" onclick="cerrarGaleria()">Cerrar</a>
 
-    <div id="galeria-contenido">
-        <img src="g1.jpg">
-        <img src="g2.jpg">
-        <img src="g3.jpg">
-        <img src="g4.jpg">
-        <!-- AGREGA TODAS LAS FOTOS QUE QUIERAS -->
-        <img src="g5.jpg">
-        <img src="g6.jpg">
-        <img src="g7.jpg">
-        <img src="g8.jpg">
-    </div>
+    <img src="g1.jpg">
+    <img src="g2.jpg">
+    <img src="g3.jpg">
+    <img src="g4.jpg">
 </div>
 
 <script>
-/* AUTOPLAY FIJO PARA LA MÚSICA */
-window.addEventListener("load", () => {
-    const audio = document.getElementById("musica");
-    setTimeout(() => {
-        audio.muted = false;
-        audio.play().catch(()=>{});
-    }, 500);
-});
-
 /* CUENTA REGRESIVA */
 const eventDate = new Date("2027-03-20T23:00:00").getTime();
 
@@ -261,3 +210,4 @@ function cerrarGaleria() {
 
 </body>
 </html>
+
