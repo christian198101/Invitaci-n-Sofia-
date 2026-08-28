@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -78,7 +79,7 @@ h3 { font-size: 28px; margin-top: 5px; }
     font-weight: bold;
 }
 
-/* GALERÍA BOOK */
+/* GALERÍA BOOK (MOSAICO TIPO PINTEREST) */
 #galeria {
     display: none;
     position: fixed;
@@ -86,30 +87,112 @@ h3 { font-size: 28px; margin-top: 5px; }
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.85);
+    background: rgba(0,0,0,0.90);
+    backdrop-filter: blur(6px);
     z-index: 999;
-    padding-top: 40px;
+    padding: 40px;
     overflow-y: auto;
+    animation: fadeIn 0.5s ease;
 }
-#galeria img {
-    width: 90%;
-    max-width: 500px;
-    margin: 20px auto;
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* GRID PINTEREST */
+.grid {
+    column-count: 2;
+    column-gap: 20px;
+}
+.grid img {
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 18px;
     display: block;
-    border-radius: 15px;
+
+    /* SOMBRA */
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.45);
+
+    /* ANIMACIÓN */
+    opacity: 0;
+    transform: translateY(25px);
+    animation: slideUp 0.7s ease forwards;
 }
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HOVER ELEGANTE */
+.grid img:hover {
+    transform: scale(1.03);
+    box-shadow: 0px 18px 40px rgba(255,255,255,0.25);
+    transition: 0.35s;
+}
+
+/* LIGHTBOX */
+#lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 15px;
+    box-shadow: 0px 20px 40px rgba(255,255,255,0.25);
+    animation: zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* FLECHAS */
+.flecha {
+    position: absolute;
+    top: 50%;
+    font-size: 50px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    padding: 20px;
+    transition: 0.3s;
+}
+.flecha:hover {
+    transform: scale(1.2);
+}
+#izq { left: 20px; }
+#der { right: 20px; }
+
+/* BOTÓN CERRAR */
 #cerrar {
     background: #ffffff33;
-    color: black;
-    padding: 10px 20px;
-    border-radius: 10px;
-    font-size: 20px;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-size: 22px;
     font-weight: bold;
     display: inline-block;
     margin-bottom: 20px;
+    backdrop-filter: blur(4px);
+    transition: 0.3s;
 }
 #cerrar:hover {
     background: #ffffff55;
+    transform: scale(1.05);
 }
 </style>
 
@@ -138,20 +221,16 @@ h3 { font-size: 28px; margin-top: 5px; }
 
     <div id="countdown"></div>
 
-    <!-- BOTÓN BOOK -->
     <a class="boton" onclick="abrirGaleria()">BOOK</a>
 
-    <!-- BOTÓN SUBIR FOTOS -->
     <a class="boton" href="https://drive.google.com/drive/folders/10T6I02Yo7zuzWcHrg5myayvrf6iUEK4E?usp=drive_link" target="_blank">
         Subir fotos
     </a>
 
-    <!-- BOTÓN MAPA -->
     <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Presidente+Peron+4175+Presidente+Derqui+Pilar+Buenos+Aires" target="_blank">
         Cómo llegar
     </a>
 
-    <!-- BOTÓN WHATSAPP -->
     <a class="boton" href="https://wa.me/54934661548180?text=Hola%20Christian,%20confirmo%20mi%20asistencia%20a%20los%2015%20años%20de%20Sof%C3%ADa." target="_blank">
         Confirmar asistencia
     </a>
@@ -161,41 +240,46 @@ h3 { font-size: 28px; margin-top: 5px; }
 <div id="galeria">
     <a id="cerrar" onclick="cerrarGaleria()">Cerrar</a>
 
-    <!-- FOTOS ORIGINALES -->
-    <img src="g1.jpg">
-    <img src="g2.jpg">
-    <img src="g3.jpg">
-    <img src="g4.jpg">
+    <div class="grid">
+        <img src="g1.jpg">
+        <img src="g2.jpg">
+        <img src="g3.jpg">
+        <img src="g4.jpg">
+        <img src="g5.jpg">
+        <img src="g6.jpg">
+        <img src="g7.jpg">
+        <img src="g8.jpg">
+        <img src="g9.jpg">
+        <img src="g10.jpg">
+        <img src="g11.jpg">
+        <img src="g12.jpg">
+        <img src="g13.jpg">
+        <img src="g14.jpg">
+        <img src="g15.jpg">
+        <img src="g16.jpg">
+        <img src="g17.jpg">
+        <img src="g18.jpg">
+        <img src="g19.jpg">
+        <img src="g20.jpg">
+    </div>
+</div>
 
-    <!-- FOTOS NUEVAS -->
-    <img src="g5.jpg">
-    <img src="g6.jpg">
-    <img src="g7.jpg">
-    <img src="g8.jpg">
-    <img src="g9.jpg">
-    <img src="g10.jpg">
-    <img src="g11.jpg">
-    <img src="g12.jpg">
-    <img src="g13.jpg">
-    <img src="g14.jpg">
-    <img src="g15.jpg">
-    <img src="g16.jpg">
-    <img src="g17.jpg">
-    <img src="g18.jpg">
-    <img src="g19.jpg">
-    <img src="g20.jpg">
+<!-- LIGHTBOX -->
+<div id="lightbox">
+    <span id="izq" class="flecha">&#10094;</span>
+    <img id="fotoLightbox">
+    <span id="der" class="flecha">&#10095;</span>
 </div>
 
 <script>
 /* CUENTA REGRESIVA */
 const eventDate = new Date("2027-03-20T23:00:00").getTime();
-
 setInterval(() => {
     const now = new Date().getTime();
     const diff = eventDate - now;
 
     if (diff <= 0) {
-        document.getElementById("countdown").innerHTML = "¡Es hoy!";
+        countdown.innerHTML = "¡Es hoy!";
         return;
     }
 
@@ -204,27 +288,55 @@ setInterval(() => {
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-    document.getElementById("countdown").innerHTML =
-        days + " días " + hours + "h " + minutes + "m " + seconds + "s";
+    countdown.innerHTML = `${days} días ${hours}h ${minutes}m ${seconds}s`;
 }, 1000);
 
 /* CARRUSEL */
 let fotos = document.querySelectorAll('.carrusel-fondo img');
 let indice = 0;
-
 setInterval(() => {
     fotos[indice].classList.remove('activa');
     indice = (indice + 1) % fotos.length;
     fotos[indice].classList.add('activa');
 }, 4000);
 
-/* GALERÍA BOOK */
+/* GALERÍA */
 function abrirGaleria() {
-    document.getElementById("galeria").style.display = "block";
+    galeria.style.display = "block";
 }
 function cerrarGaleria() {
-    document.getElementById("galeria").style.display = "none";
+    galeria.style.display = "none";
 }
+
+/* LIGHTBOX */
+let imagenes = document.querySelectorAll(".grid img");
+let indexActual = 0;
+
+imagenes.forEach((img, index) => {
+    img.addEventListener("click", () => {
+        indexActual = index;
+        mostrarLightbox();
+    });
+});
+
+function mostrarLightbox() {
+    fotoLightbox.src = imagenes[indexActual].src;
+    lightbox.style.display = "flex";
+}
+
+izq.onclick = () => {
+    indexActual = (indexActual - 1 + imagenes.length) % imagenes.length;
+    mostrarLightbox();
+};
+
+der.onclick = () => {
+    indexActual = (indexActual + 1) % imagenes.length;
+    mostrarLightbox();
+};
+
+lightbox.onclick = (e) => {
+    if (e.target === lightbox) lightbox.style.display = "none";
+};
 </script>
 
 </body>
