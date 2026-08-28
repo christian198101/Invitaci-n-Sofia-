@@ -200,7 +200,7 @@ h3 { font-size: 28px; margin-top: 5px; }
     background: #ffffff33;
     backdrop-filter: blur(6px);
     border-radius: 50%;
-    display: flex;
+    display: none; /* Oculto por defecto */
     justify-content: center;
     align-items: center;
     font-size: 32px;
@@ -214,8 +214,15 @@ h3 { font-size: 28px; margin-top: 5px; }
     background: #ffffff55;
 }
 
-/* Mostrar botón solo en móviles */
-@media (min-width: 769px) {
+/* Mostrar botón solo en móviles reales */
+@media (hover: none) and (pointer: coarse) {
+    #btnMusica {
+        display: flex;
+    }
+}
+
+/* Ocultar en PC reales */
+@media (hover: hover) and (pointer: fine) {
     #btnMusica {
         display: none;
     }
@@ -297,7 +304,7 @@ h3 { font-size: 28px; margin-top: 5px; }
     <span id="der" class="flecha">&#10095;</span>
 </div>
 
-<!-- BOTÓN DE MÚSICA (solo móviles) -->
+<!-- BOTÓN DE MÚSICA (solo móviles reales) -->
 <div id="btnMusica">🔊</div>
 
 <script>
@@ -399,5 +406,6 @@ lightbox.onclick = (e) => {
 
 </body>
 </html>
+
 
 
