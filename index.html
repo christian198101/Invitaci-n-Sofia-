@@ -1,410 +1,620 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>15 años de Sofía Vázquez</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 15 Años — Sofía Vázquez</title>
 
-<style>
-/* CARRUSEL DE FONDO PANTALLA COMPLETA */
-.carrusel-fondo {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: 0;
-}
-.carrusel-fondo img {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 40%;
-    opacity: 0;
-    transition: opacity 1.5s ease-in-out;
-}
-.carrusel-fondo img.activa {
-    opacity: 1;
-}
+    <!-- Fuentes elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
-/* DEGRADADO */
-.overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom, #00000055, #000000aa);
-    z-index: 1;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-/* CONTENIDO */
-.contenido {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    color: white;
-    font-family: Arial, sans-serif;
-}
+        body {
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            background-color: #111;
+            overflow-x: hidden;
+        }
 
-/* TÍTULOS */
-h1 { margin-top: 40px; font-size: 50px; }
-h2 { font-size: 35px; margin-top: -10px; }
-h3 { font-size: 28px; margin-top: 5px; }
+        /* CARRUSEL DE FONDO PANTALLA COMPLETA */
+        .carrusel-fondo {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
 
-/* BOTONES */
-.boton {
-    display: inline-block;
-    margin: 40px auto;
-    padding: 15px 25px;
-    background: #ffffff33;
-    color: #000;
-    font-size: 22px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-.boton:hover {
-    background: #ffffff55;
-    transform: scale(1.1);
-}
+        .carrusel-fondo img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 35%;
+            opacity: 0;
+            transform: scale(1.05);
+            transition: opacity 1.8s ease-in-out, transform 6s ease-out;
+        }
 
-/* CUENTA REGRESIVA */
-#countdown {
-    font-size: 35px;
-    margin-top: 30px;
-    font-weight: bold;
-}
+        .carrusel-fondo img.activa {
+            opacity: 1;
+            transform: scale(1);
+        }
 
-/* GALERÍA BOOK */
-#galeria {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.90);
-    backdrop-filter: blur(6px);
-    z-index: 999;
-    padding: 40px;
-    overflow-y: auto;
-    animation: fadeIn 0.5s ease;
-}
+        /* DEGRADADO OSCURO ELEGANTE */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(15, 10, 20, 0.45) 0%, rgba(10, 6, 15, 0.85) 100%);
+            z-index: 1;
+        }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.97); }
-    to { opacity: 1; transform: scale(1); }
-}
+        /* CONTENEDOR PRINCIPAL ESTILO TARJETA DE INVITACIÓN */
+        .wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 18px;
+        }
 
-/* GRID PINTEREST */
-.grid {
-    column-count: 2;
-    column-gap: 20px;
-}
-.grid img {
-    width: 100%;
-    margin-bottom: 20px;
-    border-radius: 18px;
-    display: block;
-    box-shadow: 0px 10px 25px rgba(0,0,0,0.45);
-    opacity: 0;
-    transform: translateY(25px);
-    animation: slideUp 0.7s ease forwards;
-}
+        .tarjeta {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(243, 210, 179, 0.4);
+            border-radius: 28px;
+            padding: 42px 28px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
 
-@keyframes slideUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        /* Marco interior fino */
+        .tarjeta::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(243, 210, 179, 0.25);
+            border-radius: 20px;
+            pointer-events: none;
+        }
 
-/* HOVER ELEGANTE */
-.grid img:hover {
-    transform: scale(1.03);
-    box-shadow: 0px 18px 40px rgba(255,255,255,0.25);
-    transition: 0.35s;
-}
+        .subtitulo-superior {
+            font-size: 13px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #f3d2b3;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
 
-/* LIGHTBOX */
-#lightbox {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0,0,0,0.95);
-    backdrop-filter: blur(8px);
-    z-index: 1000;
-    justify-content: center;
-    align-items: center;
-}
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 68px;
+            font-weight: 400;
+            line-height: 1.05;
+            color: #fff6ed;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+            margin: 6px 0 14px;
+        }
 
-#lightbox img {
-    max-width: 90%;
-    max-height: 85%;
-    border-radius: 15px;
-    box-shadow: 0px 20px 40px rgba(255,255,255,0.25);
-    animation: zoomIn 0.4s ease;
-}
+        .separador {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 14px auto 20px;
+            color: #f3d2b3;
+        }
 
-@keyframes zoomIn {
-    from { transform: scale(0.85); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-}
+        .separador span {
+            height: 1px;
+            width: 65px;
+            background: linear-gradient(to right, transparent, #f3d2b3, transparent);
+        }
 
-/* FLECHAS */
-.flecha {
-    position: absolute;
-    top: 50%;
-    font-size: 50px;
-    color: white;
-    cursor: pointer;
-    user-select: none;
-    padding: 20px;
-    transition: 0.3s;
-}
-.flecha:hover {
-    transform: scale(1.2);
-}
-#izq { left: 20px; }
-#der { right: 20px; }
+        .fecha-evento {
+            font-size: 18px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #ffffff;
+        }
 
-/* BOTÓN CERRAR */
-#cerrar {
-    background: #ffffff33;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 12px;
-    font-size: 22px;
-    font-weight: bold;
-    display: inline-block;
-    margin-bottom: 20px;
-    backdrop-filter: blur(4px);
-    transition: 0.3s;
-}
-#cerrar:hover {
-    background: #ffffff55;
-    transform: scale(1.05);
-}
+        .hora-evento {
+            font-size: 14px;
+            color: #e2d5c8;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
 
-/* BOTÓN DE MÚSICA */
-#btnMusica {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 65px;
-    height: 65px;
-    background: #ffffff33;
-    backdrop-filter: blur(6px);
-    border-radius: 50%;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    font-size: 32px;
-    color: white;
-    cursor: pointer;
-    z-index: 9999;
-    transition: 0.3s;
-}
-#btnMusica:hover {
-    transform: scale(1.15);
-    background: #ffffff55;
-}
+        /* CUENTA REGRESIVA EN CAJAS */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 26px 0 30px;
+        }
 
-/* Mostrar botón solo en móviles reales */
-@media (hover: none) and (pointer: coarse) {
-    #btnMusica {
-        display: flex;
-    }
-}
+        .tiempo-caja {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(243, 210, 179, 0.35);
+            border-radius: 14px;
+            padding: 10px 8px;
+            min-width: 68px;
+        }
 
-/* Ocultar en PC reales */
-@media (hover: hover) and (pointer: fine) {
-    #btnMusica {
-        display: none;
-    }
-}
-</style>
+        .tiempo-num {
+            display: block;
+            font-size: 22px;
+            font-weight: 600;
+            color: #f3d2b3;
+        }
 
-<!-- AUDIO CON AUTOPLAY REAL -->
-<audio id="musica" autoplay loop muted>
-    <source src="sofia.mp3" type="audio/mpeg">
-</audio>
+        .tiempo-txt {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ddd;
+        }
 
+        /* BOTONES DE ACCIÓN */
+        .acciones {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-top: 10px;
+        }
+
+        .boton {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(243, 210, 179, 0.5);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .boton:hover {
+            background: rgba(243, 210, 179, 0.28);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .boton-principal {
+            background: linear-gradient(135deg, #e5b88b 0%, #c99362 100%);
+            color: #1c120c;
+            border: none;
+            box-shadow: 0 6px 20px rgba(229, 184, 139, 0.35);
+        }
+
+        .boton-principal:hover {
+            background: linear-gradient(135deg, #f0c79e 0%, #d6a170 100%);
+            color: #1c120c;
+        }
+
+        /* BOTÓN FLOTANTE DE MÚSICA */
+        #btnMusica {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(243, 210, 179, 0.6);
+            background: rgba(20, 15, 25, 0.75);
+            backdrop-filter: blur(8px);
+            color: #f3d2b3;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        #btnMusica:hover {
+            transform: scale(1.1);
+        }
+
+        /* GALERÍA BOOK (MOSAICO TIPO PINTEREST) */
+        #galeria {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 8, 14, 0.94);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 25px 20px 50px;
+            overflow-y: auto;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .galeria-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding-bottom: 18px;
+        }
+
+        #cerrar {
+            background: rgba(243, 210, 179, 0.2);
+            border: 1px solid rgba(243, 210, 179, 0.5);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: 0.3s;
+        }
+
+        #cerrar:hover {
+            background: rgba(243, 210, 179, 0.38);
+        }
+
+        .grid {
+            max-width: 900px;
+            margin: 0 auto;
+            column-count: 2;
+            column-gap: 16px;
+        }
+
+        @media (min-width: 700px) {
+            .grid {
+                column-count: 3;
+            }
+        }
+
+        .grid img {
+            width: 100%;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            display: block;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease;
+            will-change: transform;
+        }
+
+        /* Efecto al pasar el mouse o el dedo */
+        .grid img:hover,
+        .grid img:active,
+        .grid img.foto-activa {
+            transform: scale(1.08);
+            z-index: 5;
+            border-color: rgba(243, 210, 179, 0.85);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.8), 0 0 20px rgba(243, 210, 179, 0.35);
+        }
+
+        /* LIGHTBOX */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 82vh;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.88); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 36px;
+            color: #f3d2b3;
+            cursor: pointer;
+            user-select: none;
+            padding: 16px;
+            transition: 0.25s;
+        }
+
+        .flecha:hover {
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        #izq { left: 10px; }
+        #der { right: 10px; }
+    </style>
 </head>
 <body>
 
-<!-- CARRUSEL DE FONDO -->
-<div class="carrusel-fondo">
-    <img src="c1.jpg" class="activa">
-    <img src="c2.jpg">
-    <img src="c3.jpg">
-</div>
+    <!-- MÚSICA -->
+    <audio id="musicaFondo" loop>
+        <source src="sofia.mp3" type="audio/mpeg">
+    </audio>
+    <button id="btnMusica" title="Música">♪</button>
 
-<div class="overlay"></div>
-
-<!-- CONTENIDO -->
-<div class="contenido">
-    <h1>Mis 15 años</h1>
-    <h2>Sofía Vázquez</h2>
-    <h3>Sábado 20</h3>
-
-    <div id="countdown"></div>
-
-    <a class="boton" onclick="abrirGaleria()">BOOK</a>
-
-    <a class="boton" href="https://drive.google.com/drive/folders/10T6I02Yo7zuzWcHrg5myayvrf6iUEK4E?usp=drive_link" target="_blank">
-        Subir fotos
-    </a>
-
-    <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Presidente+Peron+4175+Presidente+Derqui+Pilar+Buenos+Aires" target="_blank">
-        Cómo llegar
-    </a>
-
-    <!-- NÚMERO ACTUALIZADO -->
-    <a class="boton" href="https://wa.me/5491133880693?text=Hola%20Christian,%20confirmo%20mi%20asistencia%20a%20los%2015%20años%20de%20Sof%C3%ADa." target="_blank">
-        Confirmar asistencia
-    </a>
-</div>
-
-<!-- GALERÍA BOOK -->
-<div id="galeria">
-    <a id="cerrar" onclick="cerrarGaleria()">Cerrar</a>
-
-    <div class="grid">
-        <img src="g1.jpg">
-        <img src="g2.jpg">
-        <img src="g3.jpg">
-        <img src="g4.jpg">
-        <img src="g5.jpg">
-        <img src="g6.jpg">
-        <img src="g7.jpg">
-        <img src="g8.jpg">
-        <img src="g9.jpg">
-        <img src="g10.jpg">
-        <img src="g11.jpg">
-        <img src="g12.jpg">
-        <img src="g13.jpg">
-        <img src="g14.jpg">
-        <img src="g15.jpg">
-        <img src="g16.jpg">
-        <img src="g17.jpg">
-        <img src="g18.jpg">
-        <img src="g19.jpg">
-        <img src="g20.jpg">
+    <!-- CARRUSEL DE FONDO -->
+    <div class="carrusel-fondo">
+        <img src="c1.jpg" class="activa" alt="Foto fondo 1">
+        <img src="c2.jpg" alt="Foto fondo 2">
+        <img src="c3.jpg" alt="Foto fondo 3">
     </div>
-</div>
 
-<!-- LIGHTBOX -->
-<div id="lightbox">
-    <span id="izq" class="flecha">&#10094;</span>
-    <img id="fotoLightbox">
-    <span id="der" class="flecha">&#10095;</span>
-</div>
+    <div class="overlay"></div>
 
-<!-- BOTÓN DE MÚSICA -->
-<div id="btnMusica">🔊</div>
+    <!-- TARJETA DE INVITACIÓN -->
+    <main class="wrapper">
+        <section class="tarjeta">
+            <p class="subtitulo-superior">Mis 15 Años</p>
+            <h1>Sofía</h1>
 
-<script>
-/* AUTOPLAY REAL */
-window.addEventListener("load", () => {
-    const audio = document.getElementById("musica");
+            <div class="separador">
+                <span></span>
+                ✦
+                <span></span>
+            </div>
 
-    setTimeout(() => {
-        audio.muted = false;
-        audio.play().catch(() => {});
-    }, 500);
-});
+            <p class="fecha-evento">Sábado 20 de Marzo</p>
+            <p class="hora-evento">23:00 hs · Presidente Derqui, Pilar</p>
 
-/* BOTÓN DE MÚSICA PARA CELULARES */
-const btnMusica = document.getElementById("btnMusica");
-const audio = document.getElementById("musica");
+            <!-- CUENTA REGRESIVA -->
+            <div id="countdown"></div>
 
-let musicaActiva = false;
+            <!-- BOTONES -->
+            <div class="acciones">
+                <a class="boton boton-principal" href="https://wa.me/54934661548180?text=Hola%20Christian,%20confirmo%20mi%20asistencia%20a%20los%2015%20a%C3%B1os%20de%20Sof%C3%ADa." target="_blank" rel="noopener">
+                    Confirmar Asistencia
+                </a>
 
-btnMusica.addEventListener("click", () => {
-    if (!musicaActiva) {
-        audio.muted = false;
-        audio.play().catch(() => {});
-        btnMusica.innerHTML = "🔈";
-        musicaActiva = true;
-    } else {
-        audio.pause();
-        btnMusica.innerHTML = "🔊";
-        musicaActiva = false;
-    }
-});
+                <a class="boton" href="https://maps.google.com/?q=Presidente+Peron+4175,+Presidente+Derqui,+Pilar,+Buenos+Aires" target="_blank" rel="noopener">
+                    Cómo Llegar
+                </a>
 
-/* CUENTA REGRESIVA */
-const eventDate = new Date("2027-03-20T23:00:00").getTime();
-setInterval(() => {
-    const now = new Date().getTime();
-    const diff = eventDate - now;
+                <button type="button" class="boton" onclick="abrirGaleria()">
+                    Ver Book de Fotos
+                </button>
 
-    if (diff <= 0) {
-        countdown.innerHTML = "¡Es hoy!";
-        return;
-    }
+                <a class="boton" href="https://drive.google.com/drive/folders/10T6I02Yo7zuzWcHrg5myayvrf6iUEK4E?usp=drive_link" target="_blank" rel="noopener">
+                    Subir Fotos de la Fiesta
+                </a>
+            </div>
+        </section>
+    </main>
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    <!-- GALERÍA BOOK -->
+    <div id="galeria">
+        <div class="galeria-header">
+            <button type="button" id="cerrar" onclick="cerrarGaleria()">Cerrar</button>
+        </div>
 
-    countdown.innerHTML = `${days} días ${hours}h ${minutes}m ${seconds}s`;
-}, 1000);
+        <div class="grid">
+            <img src="g1.jpg" alt="Book 1" loading="lazy">
+            <img src="g2.jpg" alt="Book 2" loading="lazy">
+            <img src="g3.jpg" alt="Book 3" loading="lazy">
+            <img src="g4.jpg" alt="Book 4" loading="lazy">
+            <img src="g5.jpg" alt="Book 5" loading="lazy">
+            <img src="g6.jpg" alt="Book 6" loading="lazy">
+            <img src="g7.jpg" alt="Book 7" loading="lazy">
+            <img src="g8.jpg" alt="Book 8" loading="lazy">
+            <img src="g9.jpg" alt="Book 9" loading="lazy">
+            <img src="g10.jpg" alt="Book 10" loading="lazy">
+            <img src="g11.jpg" alt="Book 11" loading="lazy">
+            <img src="g12.jpg" alt="Book 12" loading="lazy">
+            <img src="g13.jpg" alt="Book 13" loading="lazy">
+            <img src="g14.jpg" alt="Book 14" loading="lazy">
+            <img src="g15.jpg" alt="Book 15" loading="lazy">
+            <img src="g16.jpg" alt="Book 16" loading="lazy">
+            <img src="g17.jpg" alt="Book 17" loading="lazy">
+            <img src="g18.jpg" alt="Book 18" loading="lazy">
+            <img src="g19.jpg" alt="Book 19" loading="lazy">
+            <img src="g20.jpg" alt="Book 20" loading="lazy">
+        </div>
+    </div>
 
-/* CARRUSEL */
-let fotos = document.querySelectorAll('.carrusel-fondo img');
-let indice = 0;
-setInterval(() => {
-    fotos[indice].classList.remove('activa');
-    indice = (indice + 1) % fotos.length;
-    fotos[indice].classList.add('activa');
-}, 4000);
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+        <span id="izq" class="flecha">&#10094;</span>
+        <img id="fotoLightbox" src="" alt="Vista ampliada">
+        <span id="der" class="flecha">&#10095;</span>
+    </div>
 
-/* GALERÍA */
-function abrirGaleria() {
-    galeria.style.display = "block";
-}
-function cerrarGaleria() {
-    galeria.style.display = "none";
-}
+    <script>
+        /* REFERENCIAS DOM */
+        const countdownEl = document.getElementById("countdown");
+        const galeriaEl = document.getElementById("galeria");
+        const lightboxEl = document.getElementById("lightbox");
+        const fotoLightboxEl = document.getElementById("fotoLightbox");
+        const btnIzq = document.getElementById("izq");
+        const btnDer = document.getElementById("der");
+        const audioEl = document.getElementById("musicaFondo");
+        const btnMusica = document.getElementById("btnMusica");
 
-/* LIGHTBOX */
-let imagenes = document.querySelectorAll(".grid img");
-let indexActual = 0;
+        /* CONTROL DE MÚSICA */
+        let sonando = false;
 
-imagenes.forEach((img, index) => {
-    img.addEventListener("click", () => {
-        indexActual = index;
-        mostrarLightbox();
-    });
-});
+        function toggleMusica() {
+            if (sonando) {
+                audioEl.pause();
+                btnMusica.textContent = "♪";
+                btnMusica.style.opacity = "0.7";
+                sonando = false;
+            } else {
+                audioEl.play().then(() => {
+                    btnMusica.textContent = "❚❚";
+                    btnMusica.style.opacity = "1";
+                    sonando = true;
+                }).catch(() => {});
+            }
+        }
 
-function mostrarLightbox() {
-    fotoLightbox.src = imagenes[indexActual].src;
-    lightbox.style.display = "flex";
-}
+        btnMusica.addEventListener("click", toggleMusica);
 
-izq.onclick = () => {
-    indexActual = (indexActual - 1 + imagenes.length) % imagenes.length;
-    mostrarLightbox();
-};
+        document.body.addEventListener("click", function iniciarAuto(e) {
+            if (!sonando && e.target !== btnMusica) {
+                audioEl.play().then(() => {
+                    btnMusica.textContent = "❚❚";
+                    sonando = true;
+                }).catch(() => {});
+            }
+            document.body.removeEventListener("click", iniciarAuto);
+        }, { once: true });
 
-der.onclick = () => {
-    indexActual = (indexActual + 1) % imagenes.length;
-    mostrarLightbox();
-};
+        /* CUENTA REGRESIVA */
+        const eventDate = new Date("2027-03-20T23:00:00").getTime();
 
-lightbox.onclick = (e) => {
-    if (e.target === lightbox) lightbox.style.display = "none";
-};
-</script>
+        function actualizarCuenta() {
+            const now = Date.now();
+            const diff = eventDate - now;
+
+            if (diff <= 0) {
+                countdownEl.innerHTML = `<div class="tiempo-caja" style="width:100%"><span class="tiempo-num">¡Es hoy!</span></div>`;
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            countdownEl.innerHTML = `
+                <div class="tiempo-caja"><span class="tiempo-num">${days}</span><span class="tiempo-txt">Días</span></div>
+                <div class="tiempo-caja"><span class="tiempo-num">${String(hours).padStart(2, '0')}</span><span class="tiempo-txt">Horas</span></div>
+                <div class="tiempo-caja"><span class="tiempo-num">${String(minutes).padStart(2, '0')}</span><span class="tiempo-txt">Min</span></div>
+                <div class="tiempo-caja"><span class="tiempo-num">${String(seconds).padStart(2, '0')}</span><span class="tiempo-txt">Seg</span></div>
+            `;
+        }
+
+        actualizarCuenta();
+        setInterval(actualizarCuenta, 1000);
+
+        /* CARRUSEL DE FONDO */
+        const fotos = document.querySelectorAll('.carrusel-fondo img');
+        let indice = 0;
+        if (fotos.length > 1) {
+            setInterval(() => {
+                fotos[indice].classList.remove('activa');
+                indice = (indice + 1) % fotos.length;
+                fotos[indice].classList.add('activa');
+            }, 4500);
+        }
+
+        /* GALERÍA */
+        function abrirGaleria() {
+            galeriaEl.style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        function cerrarGaleria() {
+            galeriaEl.style.display = "none";
+            document.body.style.overflow = "";
+        }
+
+        /* LIGHTBOX */
+        const imagenes = document.querySelectorAll(".grid img");
+        let indexActual = 0;
+
+        imagenes.forEach((img, index) => {
+            img.addEventListener("click", () => {
+                indexActual = index;
+                mostrarLightbox();
+            });
+        });
+
+        function mostrarLightbox() {
+            fotoLightboxEl.src = imagenes[indexActual].src;
+            lightboxEl.style.display = "flex";
+        }
+
+        btnIzq.onclick = (e) => {
+            e.stopPropagation();
+            indexActual = (indexActual - 1 + imagenes.length) % imagenes.length;
+            mostrarLightbox();
+        };
+
+        btnDer.onclick = (e) => {
+            e.stopPropagation();
+            indexActual = (indexActual + 1) % imagenes.length;
+            mostrarLightbox();
+        };
+
+        lightboxEl.onclick = (e) => {
+            if (e.target === lightboxEl) {
+                lightboxEl.style.display = "none";
+            }
+        };
+
+        /* EFECTO ZOOM AL DESLIZAR EL DEDO EN CELULARES */
+        const gridEl = document.querySelector(".grid");
+
+        function resaltarFotoBajoDedo(e) {
+            const toque = e.touches[0];
+            if (!toque) return;
+            const elemento = document.elementFromPoint(toque.clientX, toque.clientY);
+
+            imagenes.forEach(img => img.classList.remove("foto-activa"));
+
+            if (elemento && elemento.matches(".grid img")) {
+                elemento.classList.add("foto-activa");
+            }
+        }
+
+        gridEl.addEventListener("touchstart", resaltarFotoBajoDedo, { passive: true });
+        gridEl.addEventListener("touchmove", resaltarFotoBajoDedo, { passive: true });
+        gridEl.addEventListener("touchend", () => {
+            imagenes.forEach(img => img.classList.remove("foto-activa"));
+        });
+    </script>
 
 </body>
 </html>
+
 
