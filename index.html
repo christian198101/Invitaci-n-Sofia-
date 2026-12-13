@@ -7,7 +7,7 @@
 
     <!-- Vista previa al compartir por WhatsApp / Redes -->
     <meta property="og:title" content="Mis 15 Años — Sofía Vázquez">
-    <meta property="og:description" content="Te espero para compartir una noche inolvidable. Sábado 20 de Marzo · 20:00 hs.">
+    <meta property="og:description" content="Te espero para compartir una noche inolvidable. Sábado 20 de Marzo · 23:00 hs.">
     <meta property="og:image" content="c1.jpg">
     <meta property="og:type" content="website">
 
@@ -40,7 +40,12 @@
             font-family: 'Montserrat', sans-serif;
             color: #ffffff;
             background-color: #0d0912;
+            overflow: hidden; /* Bloqueado hasta que toquen la pantalla */
+        }
+
+        body.invitacion-abierta {
             overflow-x: hidden;
+            overflow-y: auto;
         }
 
         /* ================= SOBRE DE BIENVENIDA ================= */
@@ -55,6 +60,9 @@
             align-items: center;
             padding: 24px;
             text-align: center;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
             transition: opacity 0.9s ease, visibility 0.9s ease;
         }
 
@@ -119,10 +127,6 @@
             letter-spacing: 2px;
             animation: latido 2.4s infinite ease-in-out;
             transition: transform 0.3s ease;
-        }
-
-        .sello-lacre:hover {
-            transform: scale(1.08);
         }
 
         @keyframes latido {
@@ -598,18 +602,18 @@
 </head>
 <body>
 
-    <!-- SOBRE DE BIENVENIDA -->
-    <div id="pantalla-sobre">
+    <!-- SOBRE DE BIENVENIDA (REQUIERE TOCAR LA PANTALLA) -->
+    <div id="pantalla-sobre" role="button" tabindex="0" aria-label="Tocar para abrir la invitación">
         <div class="sobre-marco">
             <p class="sobre-etiqueta">Estás invitado a mis 15</p>
             <p class="sobre-nombre">Sofía</p>
-            <button type="button" class="sello-lacre" id="btnAbrirSobre" aria-label="Abrir invitación">SV</button>
-            <p class="sobre-indicacion">Tocá el sello para abrir</p>
+            <div class="sello-lacre">SV</div>
+            <p class="sobre-indicacion">Tocá la pantalla para abrir</p>
         </div>
     </div>
 
-    <!-- MÚSICA -->
-    <audio id="musicaFondo" loop>
+    <!-- MÚSICA (NO INICIA AUTOMÁTICAMENTE) -->
+    <audio id="musicaFondo" loop preload="none">
         <source src="sofia.mp3" type="audio/mpeg">
     </audio>
     <button id="btnMusica" title="Música">♪</button>
@@ -649,7 +653,7 @@
         <section id="detalles" class="tarjeta">
             <div class="seccion-icono">✦</div>
             <h2 class="seccion-titulo">La Celebración</h2>
-            <p class="dato-destacado">Sábado 20 de Marzo · 20:00 hs</p>
+            <p class="dato-destacado">Sábado 20 de Marzo · 23:00 hs</p>
             <p class="seccion-texto">
                 Presidente Perón 4175<br>
                 Presidente Derqui, Pilar · Buenos Aires
@@ -696,7 +700,7 @@
             </div>
         </section>
 
-        <!-- 5. REGALO / ALIAS (OPCIONAL) -->
+        <!-- 5. REGALO / ALIAS -->
         <section class="tarjeta">
             <div class="seccion-icono">♡</div>
             <h2 class="seccion-titulo">Regalo</h2>
@@ -782,7 +786,6 @@
     <script>
         /* REFERENCIAS DOM */
         const pantallaSobre = document.getElementById("pantalla-sobre");
-        const btnAbrirSobre = document.getElementById("btnAbrirSobre");
         const countdownEl = document.getElementById("countdown");
         const galeriaEl = document.getElementById("galeria");
         const lightboxEl = document.getElementById("lightbox");
@@ -792,8 +795,9 @@
         const audioEl = document.getElementById("musicaFondo");
         const btnMusica = document.getElementById("btnMusica");
 
-        /* CONTROL DE MÚSICA Y APERTURA DE SOBRE */
+        /* CONTROL DE MÚSICA Y APERTURA SOLO AL TOCAR */
         let sonando = false;
+        let invitacionAbierta = false;
 
         function iniciarMusica() {
             audioEl.play().then(() => {
@@ -814,9 +818,19 @@
             }
         }
 
-        btnAbrirSobre.addEventListener("click", () => {
+        function abrirInvitacion() {
+            if (invitacionAbierta) return;
+            invitacionAbierta = true;
             pantallaSobre.classList.add("oculto");
+            document.body.classList.add("invitacion-abierta");
             iniciarMusica();
+            iniciarCarrusel();
+        }
+
+        // Solo se abre con un toque/clic real del usuario en la pantalla inicial
+        pantallaSobre.addEventListener("click", abrirInvitacion);
+        pantallaSobre.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") abrirInvitacion();
         });
 
         btnMusica.addEventListener("click", toggleMusica);
@@ -861,11 +875,14 @@
         actualizarCuenta();
         setInterval(actualizarCuenta, 1000);
 
-        /* CARRUSEL DE FONDO */
+        /* CARRUSEL DE FONDO (ARRANCA AL ABRIR LA INVITACIÓN) */
         const fotos = document.querySelectorAll('.carrusel-fondo img');
         let indice = 0;
-        if (fotos.length > 1) {
-            setInterval(() => {
+        let intervaloCarrusel = null;
+
+        function iniciarCarrusel() {
+            if (intervaloCarrusel || fotos.length <= 1) return;
+            intervaloCarrusel = setInterval(() => {
                 fotos[indice].classList.remove('activa');
                 indice = (indice + 1) % fotos.length;
                 fotos[indice].classList.add('activa');
